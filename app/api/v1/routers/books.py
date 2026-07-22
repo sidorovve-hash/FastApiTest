@@ -20,4 +20,4 @@ def add_book(id: int):
 
 @router.delete('/{id}')
 def add_book(id: int):
-    pass
+    return {'status': 'ok'}
