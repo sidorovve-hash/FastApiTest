@@ -1,4 +1,4 @@
-from app.db.session import Base
+from app.db.database import Base
 from pydantic import BaseModel, Field, ConfigDict
 from sqlalchemy.orm import Mapped, mapped_column
 
