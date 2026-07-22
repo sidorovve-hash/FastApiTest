@@ -2,5 +2,6 @@
 docker-compose.yml
 .venv
 .git
-__pychache__
+__pychache__/
 .gitignore
+*.pyc
