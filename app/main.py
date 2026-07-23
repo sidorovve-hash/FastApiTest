@@ -13,12 +13,7 @@ from app.models.books import BooksModel
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    
-    print("База данных готова к работе")
-    
     yield
-    
-    print("Выключение сервера")
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(router)

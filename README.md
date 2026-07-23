@@ -1,6 +1,7 @@
-Запуск
+## Запуск
 
-В корневой дериктории выполните
+В корневой дериктории выполните:
 
-1. docker compose up
-2. uvicorn app.main:app
+1. pip install -r requirements.txt
+2. uvicorn app.main:app --host 0.0.0.0 --port 8000
+3. docker compose up
