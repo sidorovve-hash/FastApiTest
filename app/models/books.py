@@ -4,7 +4,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 class BooksModel(Base):
     __tablename__ = "books"
-    id: Mapped[int] = mapped_column(primary_key=True)
+    id: Mapped[int] = mapped_column(primary_key=True, init=False)
     title: Mapped[str]
     author: Mapped[str]
     year: Mapped[int]

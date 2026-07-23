@@ -14,11 +14,12 @@ class BooksRepository:
 
     @classmethod
     async def add_book(cls, session: AsyncSession, *, book: SBookAdd):
-        book_dct = book.model_dump()
-        book = BooksModel(**book_dct)
-        session.add(book)
+        new_book = BooksModel(**book.model_dump())
+        session.add(new_book)
+        await session.flush()
         await session.commit()
-        await session.refresh(book)
+        await session.refresh(new_book)
+        return new_book
 
     @classmethod
     async def get_all_books(cls, session: AsyncSession):
@@ -28,13 +29,13 @@ class BooksRepository:
         return books
 
     @classmethod
-    async def update_book(cls, session: AsyncSession, *, book: SBookAdd):
+    async def update_book(cls, session: AsyncSession, *, id: int, book: SBookAdd):
         book_dct = book.model_dump()
         query = update(BooksModel).where(BooksModel.id==id).values(**book_dct)
         await session.execute(query)
         await session.commit()
-        await session.refresh(book)
-        return book
+        updated_book = await cls.get_book(session, id=id)
+        return updated_book
 
     @classmethod
     async def delete_book(cls, session: AsyncSession, *, id: int):
