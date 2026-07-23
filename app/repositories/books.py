@@ -39,6 +39,8 @@ class BooksRepository:
 
     @classmethod
     async def delete_book(cls, session: AsyncSession, *, id: int):
+        if await cls.get_book(session, id=id) == None:
+            return 'NotFound'
         stmt = delete(BooksModel).where(BooksModel.id==id)
         await session.execute(stmt)
         await session.commit()
