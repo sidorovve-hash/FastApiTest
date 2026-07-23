@@ -1,7 +1,10 @@
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 from sqlalchemy.orm import DeclarativeBase, MappedAsDataclass
+from app.core.config import config
 
-DATABASE_URL = "postgresql+asyncpg://superuser:superpassword@127.0.0.1:5432/data"
+DATABASE_URL = f"postgresql+asyncpg://{config.db.user}:{config.db.password}@127.0.0.1:{config.db.port}/{config.db.name}"
+
+#"postgresql+asyncpg://superuser:superpassword@127.0.0.1:5432/data"
 
 engine = create_async_engine(DATABASE_URL)
 
