@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 from app.api.v1.schemas.books import SBookAdd, SBook
+from app.api.deps import SessionDep
+from app.repositories.books import BooksRepository
 
 router = APIRouter(
     prefix="/books",
@@ -7,7 +9,11 @@ router = APIRouter(
 )
 
 @router.post('/', response_model=SBook)
-def add_book(book: SBookAdd):
+def add_book(
+    session: SessionDep, 
+    book: SBookAdd
+):
+    
     pass
 
 @router.get('/', response_model=list[SBook])

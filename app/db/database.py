@@ -9,3 +9,7 @@ new_session = async_sessionmaker(engine, expire_on_commit=False)
 
 class Base(MappedAsDataclass, DeclarativeBase):
     pass
+
+async def get_session():
+    async with new_session() as session:
+        yield session

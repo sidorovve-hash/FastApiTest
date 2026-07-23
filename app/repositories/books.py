@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select, update, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.books import BooksModel
 from app.api.v1.schemas.books import SBookAdd
@@ -6,20 +6,38 @@ from app.api.v1.schemas.books import SBookAdd
 class BooksRepository:
     @classmethod
     async def get_book(cls, session: AsyncSession, *, id: int):
-        pass
+        query = select(BooksModel).where(BooksModel.id==id)
+        result = await session.execute(query)
+        book = result.scalars().one_or_none()
+        return book
+
 
     @classmethod
     async def add_book(cls, session: AsyncSession, *, book: SBookAdd):
-        pass
+        book_dct = book.model_dump()
+        book = BooksModel(**book_dct)
+        session.add(book)
+        await session.commit()
+        await session.refresh(book)
 
     @classmethod
-    async def get_all_books(cls, session):
-        pass
+    async def get_all_books(cls, session: AsyncSession):
+        query = select(BooksModel)
+        result = await session.execute(query)
+        books = result.scalars().all()
+        return books
 
     @classmethod
-    async def update_book(cls, session, *, book: SBookAdd):
-        pass
+    async def update_book(cls, session: AsyncSession, *, book: SBookAdd):
+        book_dct = book.model_dump()
+        query = update(BooksModel).where(BooksModel.id==id).values(**book_dct)
+        await session.execute(query)
+        await session.commit()
+        await session.refresh(book)
+        return book
 
     @classmethod
-    async def delete_book(cls, session, *, id: int):
-        pass
+    async def delete_book(cls, session: AsyncSession, *, id: int):
+        stmt = delete(BooksModel).where(BooksModel.id==id)
+        await session.execute(stmt)
+        await session.commit()
